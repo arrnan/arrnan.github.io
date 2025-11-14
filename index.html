@@ -1,1 +1,401 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-R" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arnan's Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 3s linear infinite',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Simple smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Simple modal overlay */
+        .modal-overlay {
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s 0.3s, opacity 0.3s ease;
+        }
+        .modal-overlay.open {
+            visibility: visible;
+            opacity: 1;
+            transition-delay: 0s;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans leading-relaxed">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 bg-gray-900 bg-opacity-90 backdrop-blur-sm z-50 shadow-md">
+        <!-- ... existing header code ... -->
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Your Name/Logo -->
+            <a href="#" class="text-2xl font-bold text-white hover:text-indigo-400 transition-colors duration-300">
+                Arnan
+            </a>
+            
+            <!-- Mobile Menu Button (hidden on desktop) -->
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+
+            <!-- Navigation Links -->
+            <div id="menu-links" class="hidden md:flex md:items-center space-x-6">
+                <a href="#about" class="text-gray-300 hover:text-indigo-400 transition-colors duration-300">About</a>
+                <a href="#projects" class="text-gray-300 hover:text-indigo-400 transition-colors duration-300">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-indigo-400 transition-colors duration-300">Contact</a>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800">
+            <a href="#about" class="block px-6 py-3 text-gray-300 hover:bg-indigo-500 hover:text-white transition-colors duration-300">About</a>
+            <a href="#projects" class="block px-6 py-3 text-gray-300 hover:bg-indigo-500 hover:text-white transition-colors duration-300">Projects</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-300 hover:bg-indigo-500 hover:text-white transition-colors duration-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 pt-24"> <!-- Add padding-top to avoid content being hidden by fixed header -->
+
+        <!-- Hero Section -->
+        <section id="hero" class="text-center py-20 md:py-32">
+            <!-- ... existing hero code ... -->
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4">
+                Hi, I'm Arnan
+            </h1>
+            <p id="hero-title" class="text-xl md:text-2xl text-indigo-300 mb-8">
+                [Your Title Here - e.g., Software Developer / Web Designer / Data Analyst]
+            </p>
+            <p id="hero-subtitle" class="max-w-2xl mx-auto text-gray-400 text-lg mb-10">
+                [A short, compelling sentence about what you do, what you're passionate about, or your professional goal.]
+            </p>
+            <a href="#projects" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-700 transition-all duration-300 text-lg shadow-lg">
+                View My Work
+            </a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 md:py-32">
+            <div class="max-w-4xl mx-auto bg-gray-800 rounded-lg shadow-xl overflow-hidden md:flex">
+                <div class="md:flex-shrink-0">
+                    <!-- ... existing img code ... -->
+                    <img class="h-48 w-full object-cover md:w-48" 
+                         src="https://placehold.co/400x400/1f2937/7f9cf5?text=A" 
+                         alt="A placeholder image for Arnan"
+                         onerror="this.src='https://placehold.co/400x400/1f2937/7f9cf5?text=A'">
+                </div>
+                <div class="p-8 md:p-12">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold text-white">About Me</h2>
+                        <!-- GEMINI FEATURE: Button to trigger AI generation -->
+                        <button id="open-gemini-modal" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-full hover:bg-indigo-700 transition-all duration-300 text-sm shadow-lg flex items-center space-x-2">
+                            <span class="text-lg">✨</span>
+                            <span>Generate with AI</span>
+                        </button>
+                    </div>
+                    <p id="about-para-1" class="text-gray-300 mb-4 text-lg">
+                        Hello! I'm a passionate [Your Role] based in [Your Location]. I specialize in building (and occasionally designing) exceptional digital experiences. My interest in web development started back in [Year]...
+                    </p>
+                    <p id="about-para-2" class="text-gray-300 mb-4 text-lg">
+                        Here are a few technologies I've been working with recently:
+                    </p>
+                    <ul class="list-disc list-inside text-indigo-300 grid grid-cols-2 gap-2">
+                        <!-- ... existing list ... -->
+                        <li>JavaScript (ES6+)</li>
+                        <li>React</li>
+                        <li>Node.js</li>
+                        <li>Tailwind CSS</li>
+                        <li>Firebase</li>
+                        <li>Python</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 md:py-32">
+            <!-- ... existing projects code ... -->
+            <h2 class="text-4xl font-bold text-center text-white mb-16">
+                Featured Projects
+            </h2>
+            
+            <!-- Project Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- Project Card 1 -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/374151/93c5fd?text=Project+1" 
+                         alt="Placeholder for Project 1" 
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/374151/93c5fd?text=Project+1'">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">Project Title 1</h3>
+                        <p class="text-gray-400 mb-4">
+                            A brief description of the project, the problem it solves, and the technologies used.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-indigo-400 hover:text-indigo-300 font-medium">GitHub</a>
+                            <a href="#" class="text-indigo-400 hover:text-indigo-300 font-medium">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/374151/93c5fd?text=Project+2" 
+                         alt="Placeholder for Project 2" 
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/374151/93c5fd?text=Project+2'">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">Project Title 2</h3>
+                        <p class="text-gray-400 mb-4">
+                            A brief description of the project, the problem it solves, and the technologies used.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-indigo-400 hover:text-indigo-300 font-medium">GitHub</a>
+                            <a href="#" class="text-indigo-400 hover:text-indigo-300 font-medium">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/374151/93c5fd?text=Project+3" 
+                         alt="Placeholder for Project 3" 
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/374151/93c5fd?text=Project+3'">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">Project Title 3</h3>
+                        <p class="text-gray-400 mb-4">
+                            A brief description of the project, the problem it solves, and the technologies used.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-indigo-400 hover:text-indigo-300 font-medium">GitHub</a>
+                            <a href="#" class="text-indigo-400 hover:text-indigo-300 font-medium">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more project cards as needed -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-32 text-center">
+            <!-- ... existing contact code ... -->
+            <h2 class="text-4xl font-bold text-white mb-8">Get In Touch</h2>
+            <p class="max-w-lg mx-auto text-gray-300 text-lg mb-10">
+                I'm currently open to new opportunities. Whether you have a question or just want to say hi, feel free to reach out.
+            </p>
+            <a href="mailto:your.email@example.com" 
+               class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-700 transition-all duration-300 text-lg shadow-lg">
+                Say Hello
+            </a>
+
+            <!-- Social Links -->
+            <div class="mt-16 flex justify-center space-x-8">
+                <a href="https://github.com/arrnan" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-indigo-400 transition-colors duration-300">
+                    <!-- ... existing github svg ... -->
+                    <span class="sr-only">GitHub</span>
+                    <!-- Simple SVG for GitHub -->
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.488.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.602-3.369-1.343-3.369-1.343-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.528 2.341 1.087 2.91.832.092-.647.348-1.088.63-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.685-.103-.253-.446-1.272.098-2.649 0 0 .84-.269 2.75 1.025.798-.222 1.649-.333 2.5-.336.851.003 1.702.114 2.5.336 1.909-1.294 2.748-1.025 2.748-1.025.546 1.377.202 2.396.1 2.649.64.701 1.028 1.594 1.028 2.685 0 3.84-2.337 4.687-4.565 4.935.358.309.678.919.678 1.852 0 1.338-.012 2.419-.012 2.748 0 .267.18.577.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-indigo-400 transition-colors duration-300">
+                    <!-- ... existing linkedin svg ... -->
+                    <span class="sr-only">LinkedIn</span>
+                    <!-- Simple SVG for LinkedIn -->
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.783-1.75-1.75s.784-1.75 1.75-1.75 1.75.783 1.75 1.75-.783 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- GEMINI FEATURE: Modal for AI Generation -->
+    <div id="gemini-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+        <div class="bg-gray-800 text-white p-8 rounded-lg shadow-2xl w-11/12 md:w-1/2 max-w-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">✨ AI "About Me" Generator</h3>
+                <button id="close-gemini-modal" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <div id="loading-spinner" class="hidden text-center py-10">
+                <div class="w-12 h-12 border-4 border-indigo-400 border-t-transparent border-solid rounded-full animate-spin mx-auto"></div>
+                <p class="mt-4 text-lg">Generating your bio...</p>
+            </div>
+
+            <!-- Form -->
+            <div id="gemini-form">
+                <label for="keywords" class="block text-sm font-medium text-gray-300 mb-2">
+                    Enter some keywords (e.g., "React developer, 3 years experience, love TypeScript, based in London"):
+                </label>
+                <textarea id="keywords" rows="4" class="w-full p-3 bg-gray-700 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., Passionate about front-end, skilled in Vue and Node..."></textarea>
+                <p id="gemini-error" class="text-red-400 text-sm mt-2 hidden">Something went wrong. Please try again.</p>
+                <div class="mt-6 flex justify-end space-x-4">
+                    <button id="cancel-gemini" type="button" class="py-2 px-5 bg-gray-600 rounded-full hover:bg-gray-500 transition-colors duration-300">Cancel</button>
+                    <button id="generate-text" type="button" class="py-2 px-5 bg-indigo-600 rounded-full hover:bg-indigo-700 transition-colors duration-300 font-semibold">Generate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 mt-20">
+        <!-- ... existing footer ... -->
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            &copy; 2025 Arnan. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        // <!-- ... existing mobile menu script ... -->
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('#menu-links a, #mobile-menu a');
+
+        // Toggle mobile menu
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+    <!-- GEMINI API SCRIPT -->
+    <script type="module">
+        // --- Modal Control ---
+        const modal = document.getElementById('gemini-modal');
+        const openModalBtn = document.getElementById('open-gemini-modal');
+        const closeModalBtn = document.getElementById('close-gemini-modal');
+        const cancelBtn = document.getElementById('cancel-gemini');
+        
+        const geminiForm = document.getElementById('gemini-form');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const generateBtn = document.getElementById('generate-text');
+        const keywordsInput = document.getElementById('keywords');
+        const errorMsg = document.getElementById('gemini-error');
+
+        const aboutPara1 = document.getElementById('about-para-1');
+        
+        openModalBtn.addEventListener('click', () => modal.classList.add('open'));
+        closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
+        cancelBtn.addEventListener('click', () => modal.classList.remove('open'));
+
+        // --- API Call Logic ---
+        generateBtn.addEventListener('click', async () => {
+            const keywords = keywordsInput.value;
+            if (!keywords) {
+                errorMsg.textContent = "Please enter some keywords first.";
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // Show loading state
+            geminiForm.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            errorMsg.classList.add('hidden');
+
+            const systemPrompt = "You are a friendly and professional copywriter for a personal portfolio. Write a compelling, first-person 'About Me' paragraph based on the user's keywords. Keep it concise (around 50-70 words) and engaging. Do not use markdown.";
+            
+            try {
+                const generatedText = await callGeminiAPI(systemPrompt, keywords);
+                
+                // Update the page
+                if (generatedText) {
+                    aboutPara1.textContent = generatedText;
+                    // Clear the second paragraph or add more logic to fill it
+                    document.getElementById('about-para-2').textContent = "Here are a few technologies I've been working with recently:";
+                    modal.classList.remove('open');
+                } else {
+                    throw new Error("Received empty response from API.");
+                }
+            } catch (err) {
+                console.error("Gemini API call failed:", err);
+                errorMsg.textContent = "Generation failed. Please check the console and try again.";
+                errorMsg.classList.remove('hidden');
+            } finally {
+                // Reset modal state
+                geminiForm.classList.remove('hidden');
+                loadingSpinner.classList.add('hidden');
+            }
+        });
+
+        /**
+         * Calls the Gemini API with exponential backoff.
+         */
+        async function callGeminiAPI(systemPrompt, userQuery, retries = 3, delay = 1000) {
+            const apiKey = ""; // API key is handled by the environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates[0]?.content?.parts[0]?.text) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        // Handle cases where the response structure is unexpected
+                        throw new Error("Invalid response structure from API.");
+                    }
+
+                } catch (error) {
+                    console.error(`Attempt ${i + 1} failed:`, error);
+                    if (i === retries - 1) throw error; // Last attempt failed
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; // Exponential backoff
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
